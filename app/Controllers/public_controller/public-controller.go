@@ -13,4 +13,6 @@ func Router(r *gin.Engine) {
 		ctx.HTML(http.StatusOK, "public/loginpage/index.html", gin.H{})
 	})
 	public.POST("/", auth_controller.Login)
+	r.POST("/logout", auth_controller.Logout)
+
 }

@@ -78,3 +78,17 @@ func (auser *AuthUser) CheckUserAuthorized() (bool, error) {
 
 	return true, nil
 }
+
+func Logout(c *gin.Context) {
+	c.SetCookie(
+		"token",
+		"",
+		-1,
+		"/",
+		"",
+		false,
+		true,
+	)
+
+	c.Redirect(303, "/")
+}
